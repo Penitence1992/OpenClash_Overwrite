@@ -311,6 +311,7 @@ proxy-groups:
   - name: zqwn-woniu
     type: select
     proxies:
+      - zqwn-woniu-自动
       - 全球直连
       - 手动选择
       - 自动选择
@@ -321,6 +322,14 @@ proxy-groups:
       - 台湾节点
     use:
       - Sub-store
+    icon: "https://raw.githubusercontent.com//Giveupmoon/Clash_Rules_Yaml/main/Icon/HOMOMIX/Color/Large/Game.png"
+
+  - name: zqwn-woniu-自动
+    <<: *BaseURL-test
+    url: https://dun2.woniu.cfd/healthz
+    expected-status: "200"
+    filter: "^((?!(直连)).)*$"
+    hidden: false
     icon: "https://raw.githubusercontent.com//Giveupmoon/Clash_Rules_Yaml/main/Icon/HOMOMIX/Color/Large/Game.png"
 
   - name: Steam
@@ -376,6 +385,7 @@ rules:
   - RULE-SET,mihoyo,全球直连
   - RULE-SET,hoyoverse,米哈游国际服
   - RULE-SET,cn-app,全球直连
+  - DOMAIN-SUFFIX,penitence.cloud,全球直连
   - RULE-SET,zqwn-woniu,zqwn-woniu
   - RULE-SET,giveup_proxy,手动选择
   - RULE-SET,Custom_Direct_Domain,全球直连
